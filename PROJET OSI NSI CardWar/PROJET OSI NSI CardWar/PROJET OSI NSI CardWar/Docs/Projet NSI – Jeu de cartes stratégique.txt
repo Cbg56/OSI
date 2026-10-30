@@ -1,0 +1,94 @@
+Projet NSI – Jeu de cartes stratégique en duel
+
+1. Introduction
+
+Dans le cadre du projet de NSI, j’ai développé un jeu de cartes stratégique en duel local, inspiré du système de jeu du Gwent.
+Ce projet met en œuvre des compétences en algorithmique, en gestion de structures de données et en logique de jeu.
+
+Le jeu oppose deux joueurs qui doivent gérer efficacement leurs ressources afin de remporter deux manches.
+
+2. Objectif du jeu
+
+Le but du jeu est de remporter 2 manches sur 3 en obtenant un score total supérieur à celui de l’adversaire à la fin de chaque manche.
+
+3. Mise en place
+
+- Chaque joueur possède un deck de cartes.
+- En début de partie, chaque joueur pioche 10 cartes aléatoires.
+- Aucun tirage supplémentaire n’est possible, sauf effet spécifique d’une carte.
+
+4. Déroulement d’une manche
+
+Une manche se déroule en tours alternés :
+À son tour, un joueur peut :
+- Poser une carte sur le plateau
+- Passer son tour
+
+5. Système de passage
+
+- Lorsqu’un joueur passe, il ne peut plus jouer pour le reste de la manche.
+- L’adversaire peut continuer à jouer autant de cartes qu’il le souhaite.
+- La manche se termine lorsque les deux joueurs ont passé.
+
+6. Fin de manche
+
+- Le système calcule la puissance totale de chaque joueur.
+- Le joueur ayant le score le plus élevé remporte la manche.
+- En cas d’égalité, aucune manche n’est attribuée.
+
+7. Organisation du plateau
+
+Le plateau est divisé en trois lignes :
+- Première ligne : combat rapproché
+- Deuxième ligne : combat intermédiaire
+- Troisième ligne : combat à distance
+
+Les lignes sont symétriquement opposées :
+- Plateau adverse en haut
+- Plateau joueur en bas
+
+8. Structure d’une carte
+
+Chaque carte possède :
+- Un nom
+- Une puissance militaire
+- Un type de ligne
+- Un pouvoir spécial
+
+Symboles de ligne :
+- | → première ligne
+- = → deuxième ligne
+- ≡ → troisième ligne
+
+9. Calcul du score
+
+Deux niveaux :
+- Client : somme des puissances brutes
+- Serveur : calcul complet (référence et debug)
+
+10. Pouvoirs des cartes
+
+Multiplicateur (cœur) :
+Multiplie selon le nombre de cartes identiques sur la ligne.
+
+Sabotage (éclair sur carte) :
+Détruit la carte adverse la plus puissante (valeur brute).
+
+Bonus de ligne (+1) :
+Ajoute +1 à toutes les cartes de la ligne.
+
+Résurrection (losange) :
+Réanime la carte détruite la plus puissante.
+
+11. Gestion des cartes détruites
+
+Les cartes détruites vont dans une défausse.
+
+12. Interface et fermeture
+
+- Plateau adverse en haut
+- Bouton quitter : carré vert en haut à gauche
+
+13. Fin de partie
+
+Un joueur gagne après 2 manches remportées.
